@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Attendance and Academic Monitoring System</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section {
+            background: var(--card-bg);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--primary-color);
+        }
+
+        .important-note {
+            background-color: #feeceb;
+            color: var(--accent-color);
+            padding: 10px 15px;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .pitch-box {
+            background-color: #e8f4f8;
+            border-left: 5px solid var(--secondary-color);
+            padding: 20px;
+            font-style: italic;
+            font-size: 1.1em;
+            border-radius: 4px;
+        }
+        
+        .code-style {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #d63031;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Department Attendance and Academic Monitoring System</h1>
+            <p><strong>Tech Stack:</strong> HTML, CSS, JS (Frontend) | Django (Backend) | PostgreSQL (Database)</p>
+        </header>
+
+        <div class="section">
+            <h2>1. Project Overview</h2>
+            <p>The "Department Attendance and Academic Monitoring System" is a centralized, full-stack web application designed specifically for college departments to manage, track, and monitor student attendance. In many colleges, attendance is still handled manually using paper registers, which leads to calculation errors, proxy attendance, and delayed reporting. This system digitizes the entire process, providing a secure platform where faculty can easily log daily attendance and the Head of Department (HOD) can monitor academic discipline in real-time.</p>
+        </div>
+
+        <div class="section">
+            <h2>2. Objectives</h2>
+            <ul>
+                <li><strong>Automate Attendance Tracking:</strong> Replace manual paper registers with a fast, digital system.</li>
+                <li><strong>Ensure Data Security & Integrity:</strong> Prevent proxy attendance and unauthorized data manipulation.</li>
+                <li><strong>Improve Communication:</strong> Keep parents actively informed about their child's academic discipline through automated alerts.</li>
+                <li><strong>Provide Actionable Analytics:</strong> Equip the HOD with instant, department-wide reports to identify students with critically low attendance.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>3. Users and Roles</h2>
+            <p>The system operates on strict role-based access control:</p>
+            <ul>
+                <li><strong>HOD (Administrator):</strong> Has complete control over the system. The HOD creates user accounts, assigns subjects to faculty, and views comprehensive department reports.</li>
+                <li><strong>Faculty:</strong> Logs into the system to view their assigned subjects and classes, and marks daily student attendance.</li>
+                <li><strong>Students:</strong> Have restricted access. They can only log in to view basic profile details or general academic notices.</li>
+                <li><strong>Parents:</strong> Do not have login access. They are passive users who receive automated notifications when their child is marked absent.</li>
+            </ul>
+            <div class="important-note">
+                Important: Students cannot view or access attendance records under any circumstances. Only the HOD and Faculty have this privilege.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. System Workflow</h2>
+            <ol>
+                <li><strong>Setup:</strong> The HOD logs in and creates the master records for all students and faculty members.</li>
+                <li><strong>Assignment:</strong> The HOD assigns specific subjects and classes to the respective faculty members.</li>
+                <li><strong>Daily Operations:</strong> Faculty members log in, select their assigned subject/class, and mark the day's attendance.</li>
+                <li><strong>Data Storage:</strong> The attendance data is instantly and securely saved in the PostgreSQL database.</li>
+                <li><strong>Notification:</strong> If a student is marked absent, the backend automatically triggers an immediate alert (Email/SMS) to the parent's registered contact details.</li>
+                <li><strong>Monitoring:</strong> The HOD can access the dashboard at any time to generate reports and monitor department-wide attendance trends.</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>5. Main Modules</h2>
+            <ul>
+                <li><strong>Authentication and Role-Based Login:</strong> Ensures secure access and directs the HOD, Faculty, and Students to their specific dashboards, preventing unauthorized access to attendance data.</li>
+                <li><strong>Student Management:</strong> Used by the HOD to add, update, or remove student details (Roll No, Name, Parent Contact).</li>
+                <li><strong>Faculty Management:</strong> Used by the HOD to manage faculty profiles and their subject allocations.</li>
+                <li><strong>Attendance Management:</strong> The core module where faculty mark daily attendance and the system computes attendance percentages.</li>
+                <li><strong>Parent Notification:</strong> A background service that automatically dispatches absence alerts to parents.</li>
+                <li><strong>HOD Dashboard and Reports:</strong> An analytics module that generates class-wise, subject-wise, and individual attendance reports for the HOD.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>6. Database Design</h2>
+            <p>The PostgreSQL database is normalized to ensure data integrity. Key tables include:</p>
+            <ul>
+                <li><span class="code-style">users</span>: Stores login credentials, passwords (hashed), and roles (HOD, Faculty, Student) for access control.</li>
+                <li><span class="code-style">students</span>: Stores student information (Roll No, Name, Batch, Parent Email/Phone). Linked to the users table.</li>
+                <li><span class="code-style">faculty</span>: Stores faculty details (ID, Name, Designation, Contact). Linked to the users table.</li>
+                <li><span class="code-style">subjects</span>: Stores subject codes, names, and credit hours.</li>
+                <li><span class="code-style">attendance</span>: The core transaction table storing the Date, Student ID, Subject ID, Faculty ID, and Status (Present/Absent).</li>
+                <li><span class="code-style">notifications</span>: Logs all absence alerts sent to parents, including timestamp and delivery status.</li>
+                <li><span class="code-style">otp_verification</span>: A temporary table storing generated OTPs and expiration times for secure login.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>7. Key Features</h2>
+            <ul>
+                <li><strong>Role-Based Login & OTP Authentication:</strong> Highly secure login process ensuring data is only accessed by authorized personnel.</li>
+                <li><strong>HOD-Controlled Data Entry:</strong> Centralized data management prevents duplicate or unauthorized user creation.</li>
+                <li><strong>Faculty Attendance Entry:</strong> A clean, intuitive UI for teachers to quickly mark attendance without wasting class time.</li>
+                <li><strong>Automatic Parent Absence Alert:</strong> Immediate communication to parents, bridging the gap between college and home.</li>
+                <li><strong>Restricted Student Access:</strong> Strictly enforces the rule that students cannot view attendance records.</li>
+                <li><strong>Class-Wise Reports & Low Attendance Monitoring:</strong> Automatically highlights students who fall below the mandatory college attendance threshold.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>8. Why this Project is Useful for the Department</h2>
+            <p>This project replaces an outdated manual process with a fast, reliable digital solution. It significantly reduces the administrative workload on faculty members, allowing them to focus on teaching rather than compiling end-of-month attendance sheets. For the HOD, it provides a transparent, bird's-eye view of department discipline, making it easy to take timely action on chronic absenteeism. Overall, it improves accountability and streamlines department operations.</p>
+        </div>
+
+        <div class="section">
+            <h2>9. Future Scope</h2>
+            <ul>
+                <li><strong>Biometric or RFID Integration:</strong> Connecting the web application with hardware scanners for automatic, zero-touch attendance capture.</li>
+                <li><strong>Internal Assessment Module:</strong> Expanding the system to track internal marks and generate complete academic report cards.</li>
+                <li><strong>Timetable Management:</strong> Adding an automated scheduling feature to manage college timetables and prevent class clashes.</li>
+                <li><strong>Mobile Application:</strong> Developing a dedicated mobile app version for faculty to mark attendance directly from their phones.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>10. Presentation Summary (1-Minute Pitch)</h2>
+            <div class="pitch-box">
+                "Good morning everyone. Our project is the 'Department Attendance and Academic Monitoring System,' a full-stack web application built using Django and PostgreSQL. We developed this system to solve the problem of manual, paper-based attendance tracking in our department. <br><br>
+                The system features strict role-based access. The HOD completely manages the department data, and Faculty members mark daily attendance. A key security requirement we implemented is that students are completely restricted from viewing attendance records. The most impactful feature of our project is the automated notification system—if a student is marked absent, their parents receive an immediate alert. <br><br>
+                By digitizing this workflow, our system ensures data accuracy, reduces administrative workload for our teachers, and helps the department closely monitor academic discipline. Thank you."
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
